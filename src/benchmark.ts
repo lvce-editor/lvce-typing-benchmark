@@ -78,7 +78,7 @@ const runIteration = async (
   let tracing = false
   try {
     const page = await context.newPage()
-    browserCdp = options.profile && !warmup ? await browser.newBrowserCDPSession() : undefined
+    browserCdp = !warmup && options.profile ? await browser.newBrowserCDPSession() : undefined
     await prepareEditor(page, fixture, staticUrl, options.timeout)
     if (browserCdp) {
       await startCpuTrace(browserCdp)
@@ -243,8 +243,7 @@ const assertSuccessfulResults = (results: readonly IterationResult[], lagResults
     const details = lagFailures.map((result) => `${result.editor}: ${result.error}`).join('\n')
     throw new Error(`Typing-lag measurement failed:\n${details}`)
   }
-  if (failures.length > 0) {
-    const details = failures.map((failure) => `${failure.editor} #${failure.iteration}: ${failure.error || 'unknown error'}`).join('\n')
-    throw new Error(`${failures.length} measured benchmark iteration(s) failed:\n${details}`)
-  }
+  if (failures.length === 0) return
+  const details = failures.map((failure) => `${failure.editor} #${failure.iteration}: ${failure.error || 'unknown error'}`).join('\n')
+  throw new Error(`${failures.length} measured benchmark iteration(s) failed:\n${details}`)
 }

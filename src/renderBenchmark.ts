@@ -88,7 +88,7 @@ const runIteration = async (
     pageCdp = await context.newCDPSession(page)
     layerMetricsCollector = new LayerMetricsCollector(pageCdp)
     await layerMetricsCollector.start()
-    await startTrace(browserCdp, options.profile && !warmup)
+    await startTrace(browserCdp, !warmup && options.profile)
     tracing = true
     await page.goto(getEditorUrl(fixture, staticUrl), {
       timeout: options.timeout,
@@ -102,7 +102,7 @@ const runIteration = async (
     tracing = false
     const trace = JSON.parse(traceSource) as TraceProfile
     const paintMetrics = getTracePaintMetrics(trace)
-    if (options.profile && !warmup) {
+    if (!warmup && options.profile) {
       await writeFile(profilePath, traceSource)
     }
     const memory = await measureMemory(browserCdp, pageCdp)
@@ -121,7 +121,7 @@ const runIteration = async (
       paintDurationMs: paintMetrics.paintDurationMs,
       paintedAreaPixels: paintMetrics.paintedAreaPixels,
       paintEventCount: paintMetrics.paintEventCount,
-      ...(options.profile && !warmup ? { profilePath: `profiles/${profileFileName}` } : {}),
+      ...(!warmup && options.profile ? { profilePath: `profiles/${profileFileName}` } : {}),
       rendererProcessMemoryBytes: memory.rendererProcessMemoryBytes,
       renderDurationMs,
       success: true,
@@ -192,6 +192,7 @@ const recordEditorLoad = async (
     await page.waitForFunction(() => document.documentElement.dataset.renderBenchmarkReady === 'true', undefined, {
       timeout: options.timeout,
     })
+    // eslint-disable-next-line sonarjs/no-fixed-wait-in-tests -- Hold the finished frame for half a second in the exported benchmark recording.
     await page.waitForTimeout(500)
     await context.close()
     context = undefined

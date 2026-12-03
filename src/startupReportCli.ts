@@ -8,7 +8,7 @@ const parseArgs = (argv: readonly string[]): { readonly input: string; readonly 
   for (let index = 0; index < argv.length; index++) {
     const argument = argv[index]
     const value = argv[index + 1]
-    if ((argument === '--input' || argument === '--output') && value) {
+    if (value && (argument === '--input' || argument === '--output')) {
       if (argument === '--input') {
         input = value
       } else {

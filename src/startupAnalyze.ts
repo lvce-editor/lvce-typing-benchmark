@@ -164,8 +164,8 @@ export const analyzeStartupTrace = (trace: TraceProfile): TraceMetrics => {
     compiledModuleCount += Number(name === 'v8.compileModule')
     profilerStartCount += Number(name === 'CpuProfiler::StartProfiling')
     if (
-      event.ph === 'M' &&
       name === 'thread_name' &&
+      event.ph === 'M' &&
       event.args?.name === 'DedicatedWorker thread'
     ) {
       dedicatedWorkerThreads.add(`${event.pid ?? 0}:${event.tid ?? 0}`)
@@ -222,9 +222,9 @@ const computeTraceBreakdown = (
     largestScriptTransferMs: getStats((metric) => metric.largestScriptTransferMs),
     messageHandlingMs: getStats((metric) => metric.messageHandlingMs),
     postDomContentLoadedMs: computeStats(
-      results.flatMap((result) =>
-        result.domContentLoadedMs === null ? [] : [result.startupDurationMs - result.domContentLoadedMs],
-      ),
+      results
+        .map((result) => result.domContentLoadedMs === null ? null : result.startupDurationMs - result.domContentLoadedMs)
+        .filter((value) => value !== null),
     ),
     profilerStartCount: getStats((metric) => metric.profilerStartCount),
     profilerStartupMs: getStats((metric) => metric.profilerStartupMs),
@@ -259,7 +259,7 @@ export const analyzeStartupResults = async (input: string): Promise<StartupBench
       ).filter((value): value is { javascriptDurationMs: number; traceMetrics: TraceMetrics } => value !== null)
       return {
         domContentLoadedMs: computeStats(
-          successfulResults.flatMap((result) => (result.domContentLoadedMs === null ? [] : [result.domContentLoadedMs])),
+          successfulResults.map((result) => result.domContentLoadedMs).filter((value) => value !== null),
         ),
         failures: ideResults.length - successfulResults.length,
         id: fixture.id,
