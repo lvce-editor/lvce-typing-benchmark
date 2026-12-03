@@ -101,7 +101,7 @@ const runIteration = async (
     const context = await browser.newContext({ viewport })
     const page = await context.newPage()
     await installStartupMarker(page, fixture.id)
-    browserCdp = options.profile && !warmup ? await browser.newBrowserCDPSession() : undefined
+    browserCdp = !warmup && options.profile ? await browser.newBrowserCDPSession() : undefined
     if (browserCdp) {
       await startCpuTrace(browserCdp)
       tracing = true
@@ -177,6 +177,7 @@ const recordIdeLoad = async (
     await page.waitForFunction(() => document.documentElement.dataset.startupBenchmarkReady === 'true', undefined, {
       timeout: options.timeout,
     })
+    // eslint-disable-next-line sonarjs/no-fixed-wait-in-tests -- Hold the finished frame for half a second in the exported benchmark recording.
     await page.waitForTimeout(500)
     await context.close()
     context = undefined

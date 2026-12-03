@@ -63,7 +63,7 @@ const escapeHtml = (value: string): string => {
     .replaceAll("'", '&#39;')
 }
 
-const formatNumber = (value: number | null): string => {
+const formatNumber = (value: number | null = null): string => {
   return value === null ? 'n/a' : new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value)
 }
 
@@ -174,7 +174,7 @@ const renderLagResults = (summary: BenchmarkSummary): string => {
     return `<tr><th scope="row">${escapeHtml(editor.label)}</th>
       <td>${lag?.cadence === typingLagCadence ? '16–65 ms varied' : 'Immediate (legacy)'}</td>
       <td>${lag?.samples ?? 0} / ${lag?.requestedSamples ?? 0}</td><td>${lag?.failures ?? 0}</td>
-      ${[stats?.min, stats?.mean, stats?.median, stats?.p95, stats?.max].map((value) => `<td>${formatNumber(value ?? null)} ms</td>`).join('')}
+      ${[stats?.min, stats?.mean, stats?.median, stats?.p95, stats?.max].map((value) => `<td>${formatNumber(value)} ms</td>`).join('')}
     </tr>`
   }).join('\n')
   return `<section class="card">

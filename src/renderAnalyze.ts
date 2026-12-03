@@ -48,40 +48,40 @@ export const analyzeRenderResults = async (input: string): Promise<RenderBenchma
         iterations: editorResults.length,
         failures: editorResults.length - successfulResults.length,
         paintEventCount: computeStats(
-          successfulResults.flatMap((result) => (result.paintEventCount === null ? [] : [result.paintEventCount])),
+          successfulResults.map((result) => result.paintEventCount).filter((value) => value !== null),
         ),
         paintedAreaPixels: computeStats(
-          successfulResults.flatMap((result) => (result.paintedAreaPixels === null ? [] : [result.paintedAreaPixels])),
+          successfulResults.map((result) => result.paintedAreaPixels).filter((value) => value !== null),
         ),
         largestPaintAreaPixels: computeStats(
-          successfulResults.flatMap((result) => (result.largestPaintAreaPixels === null ? [] : [result.largestPaintAreaPixels])),
+          successfulResults.map((result) => result.largestPaintAreaPixels).filter((value) => value !== null),
         ),
         paintCommandCount: computeStats(
-          successfulResults.flatMap((result) => (result.paintCommandCount === null ? [] : [result.paintCommandCount])),
+          successfulResults.map((result) => result.paintCommandCount).filter((value) => value !== null),
         ),
         paintCommands: summarizePaintCommands(successfulResults),
         paintDurationMs: computeStats(
-          successfulResults.flatMap((result) => (result.paintDurationMs === null ? [] : [result.paintDurationMs])),
+          successfulResults.map((result) => result.paintDurationMs).filter((value) => value !== null),
         ),
         layerCount: computeStats(
-          successfulResults.flatMap((result) => (result.layerCount === null ? [] : [result.layerCount])),
+          successfulResults.map((result) => result.layerCount).filter((value) => value !== null),
         ),
         contentLayerCount: computeStats(
-          successfulResults.flatMap((result) => (result.contentLayerCount === null ? [] : [result.contentLayerCount])),
+          successfulResults.map((result) => result.contentLayerCount).filter((value) => value !== null),
         ),
         domContentLoadedMs: computeStats(
-          successfulResults.flatMap((result) => (result.domContentLoadedMs === null ? [] : [result.domContentLoadedMs])),
+          successfulResults.map((result) => result.domContentLoadedMs).filter((value) => value !== null),
         ),
         renderDurationMs: computeStats(successfulResults.map((result) => result.renderDurationMs)),
         javascriptDurationMs: computeStats(javascriptDurations),
         javascriptHeapUsedBytes: computeStats(
-          successfulResults.flatMap((result) => (result.javascriptHeapUsedBytes === null ? [] : [result.javascriptHeapUsedBytes])),
+          successfulResults.map((result) => result.javascriptHeapUsedBytes).filter((value) => value !== null),
         ),
         rendererProcessMemoryBytes: computeStats(
-          successfulResults.flatMap((result) => (result.rendererProcessMemoryBytes === null ? [] : [result.rendererProcessMemoryBytes])),
+          successfulResults.map((result) => result.rendererProcessMemoryBytes).filter((value) => value !== null),
         ),
         gpuProcessMemoryBytes: computeStats(
-          successfulResults.flatMap((result) => (result.gpuProcessMemoryBytes === null ? [] : [result.gpuProcessMemoryBytes])),
+          successfulResults.map((result) => result.gpuProcessMemoryBytes).filter((value) => value !== null),
         ),
       }
     }),

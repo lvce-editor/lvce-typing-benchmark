@@ -55,15 +55,11 @@ export const analyzeResults = async (
   characters: number,
 ): Promise<BenchmarkSummary> => {
   const results = JSON.parse(await readFile(join(input, 'iterations.json'), 'utf8')) as readonly IterationResult[]
-  const lagResults = await readFile(join(input, 'typing-lag.json'), 'utf8').then(
-    (value) => JSON.parse(value) as readonly TypingLagResult[],
-    (error: NodeJS.ErrnoException) => {
-      if (error.code === 'ENOENT') {
-        return []
-      }
-      throw error
-    },
-  )
+  const lagData = await readFile(join(input, 'typing-lag.json'), 'utf8').catch((error: NodeJS.ErrnoException) => {
+    if (error.code === 'ENOENT') return '[]'
+    throw error
+  })
+  const lagResults = JSON.parse(lagData) as readonly TypingLagResult[]
   const traceCache = new Map<string, Promise<TraceProfile>>()
   const readTrace = (result: IterationResult): Promise<TraceProfile | null> => {
     if (!result.profilePath) {

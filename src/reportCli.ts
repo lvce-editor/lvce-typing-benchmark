@@ -8,7 +8,7 @@ export const runReportCli = async (argv: readonly string[]): Promise<void> => {
   for (let index = 0; index < argv.length; index++) {
     const argument = argv[index]
     const value = argv[index + 1]
-    if ((argument === '--input' || argument === '--output') && !value) {
+    if (!value && (argument === '--input' || argument === '--output')) {
       throw new Error(`Missing value for ${argument}`)
     }
     if (argument === '--input') {
