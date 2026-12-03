@@ -43,7 +43,7 @@
     "prismjs": "1.30.0"
   },
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^18.10.0",
+    "@lvce-editor/eslint-config": "^19.0.1",
     "@rollup/plugin-commonjs": "29.0.3",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-terser": "^1.0.0",
