@@ -30,7 +30,7 @@ export const getTracePaintMetrics = ({ traceEvents }: TraceProfile): TracePaintM
     throw new Error('Chromium trace did not contain a main-frame navigation commit')
   }
   const navigationStart = navigationCommit.ts ?? -Infinity
-  const mainFrame = navigationCommit?.args?.data?.frame
+  const mainFrame = navigationCommit.args?.data?.frame
   const paintEvents = traceEvents.filter(
     (event) =>
       event.name === 'Paint' &&
