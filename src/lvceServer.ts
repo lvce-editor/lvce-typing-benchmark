@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process'
+import { type ChildProcess, spawn } from 'node:child_process'
 import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { request } from 'node:http'
 import { createServer } from 'node:net'
@@ -44,6 +44,9 @@ const canConnect = async (url: string): Promise<boolean> => {
   return promise
 }
 
+// A function call, so TypeScript does not keep the narrowed `exitCode` across awaits.
+const isRunning = (child: ChildProcess): boolean => child.exitCode === null
+
 const wait = async (milliseconds: number): Promise<void> => {
   const { promise, resolve: resolvePromise } = Promise.withResolvers<void>()
   setTimeout(resolvePromise, milliseconds)
@@ -69,10 +72,10 @@ export const startLvceServer = async (workspace: string, timeout: number): Promi
     stdio: ['ignore', 'pipe', 'pipe'],
   })
   let output = ''
-  child.stdout?.on('data', (chunk) => {
+  child.stdout.on('data', (chunk) => {
     output += String(chunk)
   })
-  child.stderr?.on('data', (chunk) => {
+  child.stderr.on('data', (chunk) => {
     output += String(chunk)
   })
   const url = `http://localhost:${port}`
@@ -95,7 +98,7 @@ export const startLvceServer = async (workspace: string, timeout: number): Promi
             const { promise: exited, resolve: resolveExited } = Promise.withResolvers<void>()
             child.once('exit', () => resolveExited())
             await Promise.race([exited, wait(2_000)])
-            if (child.exitCode === null && child.pid && process.platform !== 'win32') {
+            if (isRunning(child) && child.pid && process.platform !== 'win32') {
               process.kill(-child.pid, 'SIGKILL')
             }
           }

@@ -131,8 +131,9 @@ test('writes startup attribution statistics to the benchmark summary', async () 
   const writtenSummary = JSON.parse(await readFile(join(input, 'summary.json'), 'utf8'))
   const ide = summary.ides[0]
 
-  assert.equal(ide?.javascriptDurationMs.mean, 10)
-  assert.equal(ide?.traceBreakdown.compileParseMs.mean, 20)
-  assert.equal(ide?.traceBreakdown.postDomContentLoadedMs.mean, 60)
+  assert.ok(ide)
+  assert.equal(ide.javascriptDurationMs.mean, 10)
+  assert.equal(ide.traceBreakdown.compileParseMs.mean, 20)
+  assert.equal(ide.traceBreakdown.postDomContentLoadedMs.mean, 60)
   assert.deepEqual(writtenSummary, summary)
 })

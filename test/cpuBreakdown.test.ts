@@ -133,8 +133,12 @@ test('averages CPU time across iterations and keeps worker profiles separate', (
 
   assert.equal(result.iterations, 2)
   assert.equal(result.lvceJavaScriptMs, 4)
-  assert.equal(result.contexts[0]?.kind, 'worker')
-  assert.equal(result.contexts[0]?.name, 'Editor worker')
-  assert.equal(result.hotspots[0]?.selfMs, 4)
-  assert.equal(result.hotspots[0]?.samples, 1)
+  const [context] = result.contexts
+  const [hotspot] = result.hotspots
+  assert.ok(context)
+  assert.ok(hotspot)
+  assert.equal(context.kind, 'worker')
+  assert.equal(context.name, 'Editor worker')
+  assert.equal(hotspot.selfMs, 4)
+  assert.equal(hotspot.samples, 1)
 })
